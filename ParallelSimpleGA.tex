@@ -1,0 +1,894 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove �Numbered� in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{setspace}
+
+
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathptmx}
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+%%%%
+
+
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+
+\usepackage{float}
+\usepackage{varioref}
+\usepackage{csquotes}
+
+\usepackage{blindtext}
+\usepackage[normalem]{ulem}
+
+\usepackage{todonotes}
+\usepackage{listings}
+
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\newtheorem{RQ}{Research Question}
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{orange},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+
+\doublespacing
+
+\begin{document}
+
+
+\title[Parallelising Genetic Algorithms]{Parallelising Genetic Algorithms using Algorithmic Skeletons}
+
+\author*[1]{\fnm{Qiang} \sur{Guo}}\email{Q.Guo@tees.ac.uk}
+
+\author[1]{\fnm{Jie} \sur{Li}}\email{Jie.Li@tees.ac.uk}
+\author[2]{\fnm{Zenghai} \sur{Lu}}\email{Z.Lu2@hud.ac.uk}
+
+
+\affil*[1]{\orgdiv{School of Computing, Engineering \& Digital Technologies}, \orgname{Teesside University}, \orgaddress{\street{Southfield Rd}, \city{Middlesbrough}, \postcode{TS1 3BX}, \country{UK}}}
+\affil[2]{\orgdiv{School of Computing and Engineering}, \orgname{University of Hudderfield}, \orgaddress{\street{Queensgate}, \city{Huddersfield}, \postcode{HD1 3DH}, \country{UK}}}
+
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{Genetic Algorithms (GAs) are widely used in optimisation, but their sequential solutions are computationally expensive. Multi-core platforms can harness the power of multiple cores to generate parallel solutions, mitigating processing costs. This work aims to prototype a generic framework using algorithmic skeletons to build GA parallel solutions, which can significantly improve the computational performance and reduce the complexity of programming requirements. We demonstrated that the proposed framework can be easily implemented utilising Python's built-in multithreading and multiprocessing frameworks.  Experimental results showed that the proposed parallel GA solution dramatically outperforms its sequential equivalent when the size of the input is increased.}
+
+
+
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+%\abstract{\textbf{Purpose:} Genetic Algorithms (GAs) are widely used in optimisation, but their sequential solutions are computationally expensive, limiting their applicability in complex and large-scale issues. Multi-core platforms can harness the power of multiple cores to generate parallel solutions, mitigating processing costs. However, developing parallel GA solutions are challenging as it frequently necessitates extensive domain expertise and profound programming skills. In this study, we aim to prototype a generic framework using algorithmic skeletons to build GA parallel solutions, which can significantly improve the computational performance and reduce the complexity of programming requirements.
+
+
+%\textbf{Methods:} The well-established and high-level parallel programming model Algorithmic Skeletons is used to prototype the GA's primitive operators. The framework additionally supports parallelising the additional GA's operator \emph{sharing}.
+
+%\textbf{Results:} We demonstrated how the proposed framework can be easily implemented utilising Python's built-in multithreading and multiprocessing frameworks. We conducted extensive experimental experiments and proved that the parallel GA solution dramatically outperforms its sequential equivalent when the size of the parameter setting is increased.
+
+%\textbf{Conclusion:} With Python implementations, we demonstrated that the proposed framework can minimise programming complexity, giving users a straightforward approach to develop and build parallel GA solutions. Through extensive experimental studies, we proved that the proposed parallel GA solution significantly outperforms its sequential counterpart, with the parallel GA-based solution's computational increment tending to be linear as the parameter size increases, whereas the sequential competitor's is exponential.
+
+%}
+
+
+
+\keywords{Genetic Algorithms, Sequential, Parallelism, Algorithmic Skeletons, Multicore, Generic Framework, Programming Complexity.}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+Genetic Algorithms (GAs) \cite{ICGA:DEGoldberg1987, book:DEGoldberg1989, Book:Holland1975} are heuristic optimisation techniques that simulate natural processes. Since Holland's seminal work (1975) \cite{Book:Holland1975}, GAs have been applied to a variety of learning and optimisation problems. In a standard GA, the parameters of a function to be optimised are encoded as a string called a \emph{chromosome}, and a population of such strings is initialised. This population represents potential solutions to the optimisation problem. The GA iteratively modifies the population utilising genetic operators \emph{selection}, \emph{crossover}, and \emph{mutation} to achieve superior solutions. Tournament selection (TS) and roulette wheel selection (RWS) are commonly used selection methods, while crossover is performed using single-point crossover (SX), multiple-point crossover (MX), or uniform crossover (UX). Mutation randomly alters a portion of a chromosome with a low probability. An optional operator \emph{sharing} can improve diversity in GA's population for multi-modal optimisation. GAs have recently been used in software engineering to explore efficient test data to test the correctness of application implementations against their specifications from their input domains \cite{CJ:KDerderian2006, FATES:QiangGuo2004, IEE:QiangGuo2005, PhD:QiangGuo2006, ACMComputing:MHarman2012, JSS:MHarman2015}.
+
+
+However, GAs are computationally expensive. As the population rises and more candidates enter the search field, computational costs may rise dramatically. When \emph{sharing} is used for multi-modal optimisation, extra costs will be incurred. This may limit GAs' suitability for some complex real-world scenarios. In today's multi-core computer architecture, it is usually preferred to parallelise the GA's computational process in order to alleviate computational strain by leveraging multicore resources. Fortunately, each GA operator possesses separate and isolated features. This makes it possible to parallelise a GA solution. 
+
+
+In \cite{ACM:THarada2020},  several design patterns for parallel GAs were reviewed and discussed, but these approaches are not generic; in general, designing parallel GA solutions requires substantial domain knowledge and sophisticated programming skills. Meanwhile, algorithmic skeletons \cite{Book:ColeIM1991a, ACM:GonnordL2023a} for prototyping parallelism emerged and were shown to be effective in creating compact and efficient parallel architectures. The present study raises the question: whether we can define a reusable, generic template for parallel GA prototypes by using algorithmic skeletons, which will provide a structured approach to designing and implementing parallel GAs, thereby improving efficiency and code reusability. 
+
+
+
+This research was inspired by our previous work on computing Unique Input/Output (UIO) sequences from a deterministic Finite State Machine (FSM) \cite{FATES:QiangGuo2004, IEE:QiangGuo2005, PhD:QiangGuo2006} using GAs. UIO is a state verification technique used in FSM-based software conformance testing, however its computation is known to be NP-hard \cite{IEEETransComm:AVAho1991, IST:QiangGuo2006, STVR:QiangGuo2007}. In our work, we reformulated the constructions of multiple UIOs as a search and optimisation problem, and defined a fitness function for a GA to search for UIO-containing input sequences from the input domain. Although case tests on specific FSMs show that the method is effective at finding UIOs, the high processing cost prevents us from scaling the solution to FSMs with a larger state set. To make this technique practicable, a framework for parallelising the GA process using multi-core architectures is required. To address this issue, we did more study and proposed two parallel GA paradigms \cite{PPSN:QiangGuo2012}. However, such concepts have not been experimentally tested. In this study, we re-evaluated the proposals with essentially three types of research question: 
+
+\begin{RQ}\label{RQ:no_1}
+Can we prototype a generic template for GA parallelism utilising algorithmic skeletons, which can greatly enhance computational speed over the sequential solution and reduce the complexity of programming requirements?
+\end{RQ}
+
+\begin{RQ}\label{RQ:no_2}
+Is the computational performance of the proposed parallel solution consistent across different combinations of GA operators?
+\end{RQ}
+
+
+\begin{RQ}\label{RQ:no_3}
+Can running more parallel processes in a single core dramatically boost computational performance? If so, to what degree will performance be saturated?
+\end{RQ}
+
+
+RQ. \ref{RQ:no_1} seeks to construct parallel GAs in a structured way. This not only improves efficiency and code reuse, but also makes the technique more practical in situations where parallel architecture design requires extensive domain knowledge. RQ. \ref{RQ:no_2} evaluates GA operators' reactions to the solution, assisting users to find an optimal combination. RQ. \ref{RQ:no_3} attempts to validate a well recognised hypothesis and study the extent to which launching numerous processes in a single core could lead to a saturated condition.
+
+
+To address these research problems, we developed a generic parallel GA framework based on widely used algorithmic skeleton patterns. This template allows all GA operators to be parallelised, regardless of the objective function's features. We proposed a pendulum scheme for exchanging inputs and outputs between two consecutive GA operators to counteract the garbage collecting cost imposed by programming languages \cite{HorvathO2010}. We conducted some practical studies using Python by optimising a simple function with many optimal peaks. Experimental results showed that the proposed parallel solution greatly outperformed its sequential competitor in that, when responding to changes in the GA input size, the time spent with the sequential solution increased exponentially, whereas the time spent with the parallel solution changed nearly linearly with a small linear slope. Such positive results suggest that the proposed parallel technique is effective in improving computational performance. This paves the way for implementing the solution to address the concerns in \cite{FATES:QiangGuo2004, IEE:QiangGuo2005, PhD:QiangGuo2006}.
+
+
+We examined the computational costs of different GA operators and identified no significant difference between crossover operators, with TS slightly outperforming RWS. RWS selects candidates by emulating a roulette wheel, with each individual's slice representing their fitness level. The selection technique comprises aggregating each individual's likelihood until a certain threshold is met. In general, RWS is performed sequentially. To boost computational performance, a novel approach for parallelising RWS must be devised.
+
+
+We investigated computational performance with varying numbers of runs per core and discovered that raising the number of runs per core to parallel enhanced performance slightly but not dramatically. We were unable to study the issue further due to Python's concurrent process limit (maximum 64), and will leave it for future work.
+ 
+ 
+
+%The rest of the paper is structured as follows: ...
+
+
+\section{Prelimiaries}\label{sec:preliminaries}
+
+\subsection{Genetic Algorithms}\label{sec:ga}
+A simple GA starts with a randomly generated population, each element (\emph{chromosome}) being a sequence of variables/parameters for the optimisation problem. The set of chromosomes represents the search space: the set of potential solutions.
+%The representation format of variable values is determined by the system under evaluation. It can be represented in binary form, by real numbers, by characters, etc. 
+The search proceeds through a number of iterations (known as \emph{generations}). At each generation, the current set of candidates (the population) is used to produce a new population. The quality of each chromosome is determined by a \emph{fitness function} that depends upon the problem considered. Those of high fitness have a greater probability of contributing to the new population.  \emph{Selection} is applied to choose chromosomes from the current population and pairs them up as parents. \emph{Crossover} and \emph{mutation} are applied to produce new chromosomes. A new population is formed from new chromosomes produced on the basis of crossover and mutation and may also contain chromosomes from the previous population. In order to maintain diversity within a population, an optional operator \emph{sharing} might be applied. Fig. \ref{fig:ga} shows a flow chart for a simple GA. %The following subsections give a detailed explanation on \emph{encoding}, \emph{fitness evaluation}, \emph{selection}, \emph{crossover}, \emph{mutation} and \emph{sharing scheme}.
+
+
+\begin{figure}[ht]
+\begin{center}
+ \includegraphics[width=0.36\linewidth]{imgs/intro/ga.png}
+\end{center}
+\caption{A simple genetic algorithm.}
+\label{fig:ga}
+\end{figure}
+
+
+\subsubsection{Reproduction}
+
+A potential solution to a problem may be represented as a set of parameters. In GA, these parameters are joined together to form a string of values (referred to as a \emph{chromosome}). Parameter values can be represented in various forms such as binary form, real-numbers, characters, etc.. The format should make the computation effective and convenient.
+
+
+A GA uses an objective function (known as \emph{fitness function}) to measure the merit of a candidate. A fitness function evaluates how close a given candidate is to the optimum solution. It offers a guide to optimise the reproduction process. Candidates evaluated with a higher fitness value are given a higher probability of participating in the evolutionary process.
+
+
+During the reproductive phase of a GA, individuals are selected from the population and recombined, producing children. Parents are randomly selected from the population using a scheme that favours the more fit individuals. Roulette Wheel Selection (RWS) and Tournament Selection (TS) are the most two popular selection regimes used for reproduction. RWS involves selecting individuals randomly but weighted as if they were chosen using a roulette wheel, where the amount of space allocated on the wheel to each individual is proportional to its fitness, while TS selects the fittest individual from a randomly chosen group of individuals.
+
+
+Having selected two parents, their chromosomes are recombined, typically using the mechanisms of \emph{crossover}. Crossover exchanges information between parent chromosomes by exchanging parameter values to form children. It takes two individuals, and cuts their chromosome strings at some randomly chosen position, to produce two \emph{head} segments, and two \emph{tail} segments. The tail segments are then swapped over to produce two new full length chromosomes (see Fig. \ref{fig:single-xcrover}). Two offspring inherit some genes from each parent. This refers to \emph{single point crossover} (SX). \emph{Multiple point crossover} (MX) works by dividing chromosomes into multiple segments and swapping them at intervals.
+
+
+In \emph{uniform crossover} (UX), each gene in the offspring is created by copying the corresponding gene from one or other parent, chosen according to a randomly generated crossover mask. Where there is a 1 in the crossover mask, the gene is copied from the first parent, and where there is a 0 in the mask, the gene is copied from the second parent (see Fig. \ref{fig:uniform-xover}). The process is repeated with the parents exchanged to produce the second offspring.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{.33\textwidth}
+  \centering
+  % include first image
+  \includegraphics[width=1.12\linewidth]{imgs/intro/xover_single.png}
+  \caption{Single point crossover.}
+  \label{fig:single-xcrover}
+\end{subfigure}
+\begin{subfigure}[b]{.31\textwidth}
+  \flushright
+  % include second image
+  \includegraphics[width=0.77\linewidth]{imgs/intro/xover_uniform.png}
+  \caption{Uniform crossover.}
+  \label{fig:uniform-xover}
+\end{subfigure}
+\begin{subfigure}[b]{.3\textwidth}
+  \centering
+  \includegraphics[width=0.77\linewidth]{imgs/intro/mutation.png}
+  \caption{Mutation.}
+  \label{fig:mutation}
+\end{subfigure}
+
+\caption{GA crossover and mutation operations.}
+\end{figure}
+
+
+\emph{Mutation} is applied to each child individually after crossover, randomly altering each gene with a small probability. This aims to prevent the genetic pool from prematurely getting stuck in local optima. Fig.\ref{fig:mutation} shows that the fifth gene of the chromosome is mutated from \textbf{0} to \textbf{1}.
+
+
+
+\subsubsection{Sharing}\label{subsubsec:sharing}
+A simple GA is likely to converge to a single peak, even in domains characterised by multiple peaks of equivalent fitness. In dealing with multimodal functions with unequal peaks, GA is likely to converge to the best peak. To identify multiple optima in the domain, some mechanisms should be used to force a GA to maintain a diverse population of members throughout its search. \emph{Sharing} is such a mechanism proposed to overcome the above limitations.
+
+%Sharing, proposed by Holland \cite{Book:Holland1975} and expanded by Goldberg \emph{et al.} \cite{ICGA:DEGoldberg1987}, 
+Sharing \cite{Book:Holland1975, ICGA:DEGoldberg1987} aims to reduce the fitness of individuals that have highly similar members within the population. This rewards individuals that uniquely exploit areas of the domain while discouraging redundant (highly similar) individuals in a domain. This causes population diversity pressure, which helps maintain population members at local optima. The shared fitness of an individual $i$ is given by $f_{(sh,i)}=\frac{f_{(i)}}{m_{(i)}}$, where $f_{(i)}$ is the raw fitness of the individual and $m_{(i)}$ is the peak count. The peak count is calculated by summing a sharing function over all members of the population $m_{(i)}=\sum_{j=i}^N sh(d_{(i,j)})$. The distance $d_{(i,j)}$ represents the distance between individual $i$ and individual $j$ in the population, determined by a similarity measurement, known as \emph{Similarity Degree} (SD). If the sharing function determines that the distance is within a fixed radius $\sigma_{sh}$, it returns a value determined by $sh(d_{(i,j)})$ = 1 - $(\frac{d_{(i,j)}}{\sigma_{sh}})^{\alpha_{sh}}$; otherwise it returns 0. $\alpha_{sh}$ is a constant that regulates the shape of the sharing function.
+
+
+
+\subsection{Parallel GAs}
+
+A survey \cite{ACM:THarada2020} categorises existing parallel GA (PGA) models into four basic types: global parallelisation, island model, cellular model, and hybrid models. Fig. \ref{fig:pga} shows the structures.
+
+Global parallelisation (Fig. \ref{fig:global_parallelisation}) is the most basic PGA implementation. The global model evaluates each tentative solution concurrently and manages them as a centralised population. The centralised population is used to produce new tentative solutions following evaluation of existing ones. The global model is typically divided into two strategies: generational and steady-state approaches.  The generational approach regenerates the population after all slave nodes have completed their tasks. The steady-state approach creates and replaces solutions one at a time rather than waiting for all of them to be assessed. When one slave node finishes its task, the steady-state approach generates a new solution and returns it. This allows the GA to continuously combine old and new solutions, resulting in population convergence that is usually faster than the generational model.
+
+The limitation of constructing a global model parallel architecture is that programmers must thoroughly understand how to design and implement a master-slave infrastructure, as well as correct scheduling algorithms for coordinating computation across slave computing nodes. Furthermore, the steady-state strategy necessitates adequate monitoring measures to prevent the GA population from becoming dominated by a small number of super-elite candidates, which would result in premature convergence. As a result, deep subject knowledge is typically necessary to include optimisation into parallel computing.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{.31\textwidth}
+  \centering
+  % include first image
+  \includegraphics[width=0.77\linewidth]{imgs/intro/parallel_ga_a.png}
+  \caption{Global parallelisation.}
+  \label{fig:global_parallelisation}
+\end{subfigure}
+\begin{subfigure}[b]{.31\textwidth}
+  \flushright
+  % include second image
+  \includegraphics[width=0.77\linewidth]{imgs/intro/parallel_ga_b.png}
+  \caption{Parallel island model.}
+  \label{fig:island_model}
+\end{subfigure}
+\begin{subfigure}[b]{.34\textwidth}
+  \centering
+  \includegraphics[width=0.77\linewidth]{imgs/intro/parallel_ga_c.png}
+  \caption{Parallel cellular model.}
+  \label{fig:cellular_model}
+\end{subfigure}
+\caption{Parallel GA models.}
+\label{fig:pga}
+\end{figure}
+
+
+The parallel island model (Fig. \ref{fig:island_model}) is a PGA that manages several sub-populations in distinct islands and executes the GA method in each island in parallel using a different set of solutions. Unlike global parallelisation, the island model maintains a number of decentralised populations. The decentralised populations evolve independently, and knowledge about solutions in each island is exchanged at various stages of evolution, a process known as migration. The migration travels or trades solutions from one island to another, depending on the topology of the islands. The challenge in implementing the parallel island model is to design a control mechanism that allows for efficient information transmission across islands while without slowing down the parallel computing process. The effectiveness of such an implementation relies heavily on subject knowledge of the optimisation problem and the ability to develop appropriate work scheduling strategies.
+
+
+The parallel cellular model (Fig. \ref{fig:cellular_model}) arranges solutions on a grid structure and runs variation operators (e.g., crossover and mutation), as well as replacements, on solutions within a specified neighbourhood. To design and implement a parallel solution using the parallel cellular model, programmers must have a good understanding of the problem under optimisation, as well as excellent concurrent programming skills. The parallel cell model is less popular in parallel optimisation due to its high implementation complexity.
+
+
+Some optimisations may necessitate the use of many PGAs to maximise computation speed; in this case, a parallel hybrid model with two or more PGAs can be more efficient. As a result, the limitations of a hybrid model are strongly dependent on the PGAs used.
+
+
+\section{Algorithmic Skeletons}
+
+\textit{Algorithmic skeletons} \cite{Book:ColeIM1991a, ACM:GonnordL2023a} are parallel programming paradigms that abstract common patterns of parallel computation, communication, and interaction into parametrised templates. Since Cole's seminal work \cite{Book:ColeIM1991a}, they have been prototyped as programming libraries in various formats \cite{PC:Falcou2006QuaffEC, IAFL:DieterleM2012a, PACT:SaidaniT2009a}. Many skeleton frameworks have been proposed to achieve parallelism, among which \textit{Pipe}, \textit{Farm} and \textit{MapReduce} are three commonly used patterns.
+
+ 
+%\subsection{Pipe}
+\textit{Pipe} is one of the typical task parallel skeletons in the literature. It enables staged computations (\textit{pipeline}) and can achieve parallelism by computing different stages on different inputs. The number of stages provided by a pipe can be variable or fixed. Pipes can also be nested within other pipes to create multi-layered pipelines.
+
+
+\begin{figure}[ht!]
+\begin{subfigure}[b]{.49\textwidth}
+  \centering
+  % include first image
+  \includegraphics[width=0.85\linewidth]{imgs/intro/skeleton_pipeline.png}
+  \caption{Single pipeline.}
+  \label{fig:skeleton_pipeline}
+\end{subfigure}
+~
+\begin{subfigure}[b]{.49\textwidth}
+  \centering
+  % include second image
+  \includegraphics[width=0.85\linewidth]{imgs/intro/skeleton_looped_pipeline.png}
+  \caption{Recursive pipeline.}
+  \label{fig:skeleton_looped_pipeline}
+\end{subfigure}
+\caption{Skeleton pattern: Pipe.}
+\label{fig:skeleton_pipe}
+\end{figure}
+
+Fig. \ref{fig:skeleton_pipeline} illustrates the generic pipe pattern where a computational task is broken down into a series of ordered stages, each stage executing certain functional requirements in parallel. For algorithms such as GAs, an iterative process is required where the output of the last stage serves as the input to the first stage of the upcoming iteration. In this case, the pipe pattern is expanded by a recursive structure, including a loop, as shown in Fig. \ref{fig:skeleton_looped_pipeline}.
+
+
+%\subsection{Farm}
+
+The \textit{Farm} skeleton models the functional mapping between \textit{emitter} and \textit{collector} where \textit{emitter} forwards input to one of $N$ copies of \textit{Pipe} and then forwards the results to \textit{collector}, and then the next skeleton.
+
+\begin{figure}[ht!]
+\begin{center}
+   \includegraphics[width=0.5\linewidth]{imgs/intro/farm.png}
+\end{center}
+\caption{Skeleton pattern: Farm.}
+\label{fig:farm}
+\end{figure}
+
+
+Fig. \ref{fig:farm} illustrates the schematic where, when \textit{emitter} receives a data message, it forwards the message to any single one of the pipe replicas decided by a scheduling algorithm; when \textit{collector} receives a data message (from any pipe replica), it forwards the message to the next skeleton. To ensure that all messages are received from each pipe replica, \textit{collector} must wait for $N$ stream end messages before exiting.
+
+
+
+%\subsection{MapReduce}
+
+\textit{MapReduce} \cite{CACM:DeanJ2008a} is a programming paradigm that processes large data sets using parallel distributed algorithms on a cluster. It facilitates concurrent processing by splitting data into smaller chunks and processing them in parallel. A \textit{MapReduce} program consists of a \textit{map} procedure and a \textit{reduce} method (shown in Fig. \ref{fig:map_reduce}), where \textit{map} takes and splits the input into smaller chunks, with each chunk being assigned to a mapper for processing; \textit{reduce} aggregates the outputs collected from all mappers to build the final solution.
+
+\begin{figure}[ht!]
+\begin{subfigure}[b]{.49\textwidth}
+  \centering
+  % include first image
+  \includegraphics[width=0.95\linewidth]{imgs/intro/map.png}
+  \caption{Map.}
+  \label{fig:map}
+\end{subfigure}
+~
+\begin{subfigure}[b]{.49\textwidth}
+  \centering
+  % include second image
+  \includegraphics[width=0.95\linewidth]{imgs/intro/reduce.png}
+  \caption{Reduce.}
+  \label{fig:reduce}
+\end{subfigure}
+\caption{Skeleton pattern: MapReduce.}
+\label{fig:map_reduce}
+\end{figure}
+
+
+The \textit{map} skeleton uses a decomposition function to break a task into $n$ parts and forwards these parts to a \textit{pipe} skeleton where each part is assigned to a specified pipeline $pipe_{i}$. Each part is afterwards forwarded to a \textit{recomposer} that uses the \textit{Recomp} function to combine all parts back into a single solution. The schematic of \textit{map} is shown in Fig. \ref{fig:map}.
+
+
+
+The \textit{reduce} skeleton performs parallel multiprocessing on the decomposed parts of each input. The input is first decomposed into several parts, and then they are submitted to the binary tree of the reduce process. The \textit{reduce} process calculates the result using the two parts of the item they receive and then forwards the result to the next \textit{reduce} process. The schematic of \textit{reduce} is shown in Fig. \ref{fig:reduce}.
+
+
+\section{Parallelising GAs using Algorithmic Skeletons}
+In this section, we extended the work in \cite{PPSN:QiangGuo2012} to provide a reusable, generic template for parallel GA prototypes utilising algorithmic skeletons. 
+
+
+\subsection{Prototyping GA Primitives in Pipelines}
+A GA defines five ordered primitives: 1) fitness evaluation; 2) selection; 3) crossover; 4) mutation, and 5) sharing degradation. These primitives can be modelled with a recursive pipe skeleton (Fig. \ref{fig:skeleton_looped_pipeline}). To seamless steer between two stages, we proposed a control scheme that automatically swings the inputs and outputs like a pendulum. Given a GA operator, it acts on an input population by selecting and updating candidates to build a target population. The resulting population is then switched to the input population and applied to the next GA operator, aiming to iteratively explore the optimal solutions. For example, the \textit{selection} operator strives to select candidates from the input population to build an elite target group. The resulting population is then used as the input population for the \textit{crossover} operator.
+
+
+The evolutionary process is more likely a functional mapping between two GA populations $P_{I}$ and $P_{O}$, where $P_{I}$ and $P_{O}$ switch roles between input and output. To simulate this dynamics, we proposed a pendulum scheme where, for a GA, two populations $P[0]$ and $P[1]$ with the same properties are created, with indices 0 and 1 respectively. An \textit{input} pointer $pt_{I}$ is defined to point to the index of the input population and initially set to 0; the \textit{target} pointer $pt_{T}$ pointing to the target population index is calculated as $pt_{T} = (pt_{I} + 1)$ $\%$ $2$. When each GA operator completes its tasks, $pt_{I}$ is updated to $pt_{I} = (pt_{I} + 1)$ $\%$ $2$.
+
+
+The pendulum scheme ensures the index of the \textit{input} population automatically switches between 0 and 1. The results obtained by the GA operator are stored in the \textit{target} population whose index is opposite to the \textit{input} pointer. By using two switchable groups, we aim to mitigate the  cost of garbage collection imposed by the programming language \cite{HorvathO2010}.
+
+
+
+\subsection{Generic Template for Parallelism}
+
+Since the primitive operators of a GA are executed sequentially, the computational process can be prototyped using a single pipeline that is formalised in Eq. \ref{eq:ga_function_mapping}, where $j$, $k$, ..., $l$ are the indices of candidates selected from the input population $P[pt_{I}]$; the results stored in the target population $P[pt_{T}]$ represents a contingent segment with indices ranging from $a$ to $b$.
+
+\begin{equation}
+\label{eq:ga_function_mapping}
+    f : P[pt_{I}][j, k, ..., l] \xrightarrow[\text{Farm/MapReduce}]{\text{~~ GA::Primitive ~~}} P[pt_{T}][a:b]
+\end{equation}
+
+For example, the RWS operator scans $k$ candidates [$0$, ..., $n-1$] from $P[pt_{I}]$ and copies the selected candidate $P[pt_{I}][c]$ to $P[pt_{T}][x]$ ($a$ = $b$ = $x$) if the cumulative fitness exceeds a threshold; $c$ is the index of the source candidate in $P[pt_{I}]$, and $x$ is the index of the target in $P[pt_{T}]$; in contrast, the TS operator samples $W$ candidates from $P[pt_{I}]$, retains the top $L$ elites in $W$, and copies these $L$ candidates to $P [pt_{T}][x:x+L]$ in the contingent segment with indices ranging from $x$ to $x+L$. With such a definition, we aim to facilitate the parallelisation of GA operators in pipelines using \textit{Farm} or \textit{MapReduce} in a unified pattern.
+
+
+For a system with $k$ cores, it is necessary to determine the number of pipelines that should be started simultaneously. If we launch too many processes (or threads) in a single batch to maximise parallelism, it may be counterproductive by degrading system performance. Therefore, we have to weigh the number of running pipelines by considering the size of the GA population and the number of cores, and in most cases, a conclusion can only be drawn through multiple experimental attempts. In this work, we define an algorithm to batch launch pipelines where the number of running processes (or threads) on a core (or a CPU) is fixed to a user-configured number. The algorithm is shown in Algorithm. \ref{alg:generic_parallelism}.
+
+
+\begin{center}
+\begin{algorithm}[ht!]
+\caption{Algorithm for Generic Parallelism}\label{alg:generic_parallelism}
+\begin{algorithmic}[1]
+    \Require $Remaining > 0$, $NC \geq 1$, $NP \geq 1$, $Span \geq 1$
+    \Require $(pt_{I} = 0 \land pt_{T} = 1) \lor
+               (pt_{I} = 1 \land pt_{T} = 0)$
+    \State $NC         \gets NumbeOfCores$
+    \Comment{Read from system configuration.}
+    \State $NP         \gets NumberOfProcessPerCore$
+    \Comment{Read from parameter settings.}
+    \State $PopSize    \gets GAPopulationSize$
+    \Comment{Read from parameter settings.}
+    \State $Pop        \gets Populations$
+    \Comment{Populations for inputs and outputs. }    
+    \State $pt_{I}      \gets 0 ~ or 1$
+    \Comment{Index of the input population.}
+    \State $pt_{T}      \gets (pt_{I} + 1) \mod 2$
+    \Comment{Index of the output population.}
+    \State $Remaining   \gets PopSize$
+    \State $Batch       \gets NC \times NP$
+    \State $StartIndex  \gets 0$
+    \State $Span        \gets IntervalBtwStartEnd$
+    \Comment{Read from caller.}
+    \While{$Remaining > 0$}
+        \If{$\lfloor Remaining \div Batch  \rfloor = 0$}
+            \State $Batch \gets (Remaining \mod Batch)$
+        \EndIf
+
+        \For{$i \gets 0$ to (Batch-1)}
+            \If{$StartIndex < (PopSize - 1)$}
+                \State
+                $Span = Min(Span, PopSize-StartIndex)$
+                \State
+                $startPipeline_{i}(Pop, pt_{I}, pt_{T}, StartIndex, Span)$
+                \State $StartIndex  \gets (StartIndex+Span+1)$ 
+            \Else
+                \State $StartIndex \gets Remaining$
+                \State $break$
+            \EndIf
+        \EndFor
+        \State $Remaining \gets (Remaining -  StartIndex)$
+    \EndWhile
+\end{algorithmic}
+\end{algorithm}
+\end{center}
+
+
+For an implementation of Algorithm \ref{alg:generic_parallelism}, it first reads \textit{NC} (number of cores or CPUs) and \textit{NP} (number of processes/threads per core) from the system configuration. Thus, the number of pipelines for a batch is calculated as $Batch$ = $NC\times NP$ (line 8). The algorithm starts batches iteratively until all candidates in the population have been processed where, each batch starts multiple pipelines in parallel, with one pipeline processing a set of candidates of size \textit{Span}; \textit{Span} is read from the caller. The algorithm identifies the entry point of a set of candidates by using a starting index pointer \textit{StartIndex}, whose value is initially set to the first record (line 9). Once processing of a set of candidates is completed, \textit{StartIndex} moves to the index of the next unprocessed candidate (line 19). Processed candidates are stored in the output population $P[pt_{T}]$, indexed from $StartIndex$ to $StartIndex+Span$.
+
+
+For example, given the population size $n$ = 1000, it is run on a system with 30 cores. For each core, up to 10 processes (or threads) can be launched. This sets the batch size to a total of 30 $\times$ 10 = 300 running processes (or threads), resulting in 300 individuals out of 1000 candidates being processed in the batch. Let us assume that each pipleline processes a single candidate, i.e., $Span$ = 1. For $n$ = 1000, three batches are required to process 900 candidates in sequence. The remaining 100 are processed by a batch of 100 processes (or threads).
+
+It is worth mentioning that Algorithm \ref{alg:generic_parallelism} implements a fixed number of processes per core (or CPU). How such a setting can be determined more efficiently remains an open question. 
+In general, the setting may be affected by the characteristics of the problem being studied. Learning mechanisms may be applicable to explore effective solutions through heuristic search. We note such an issue for our future work.
+
+
+
+
+\subsection{Parallelising GA Primitives} 
+% This subsection parallelises GA primitives using algorithmic skeletons.
+
+
+\subsubsection{Parallelising Fitness Evaluations}
+\label{subsubsec:fitness_valuations}
+After the population is initialised, the fitness of the candidates needs to be evaluated. Evaluations can be performed in parallel using a \textit{farm} skeleton where all candidates from $P[pt_{I}]$ are scheduled to pipelines by \textit{emitter}; \textit{collector} then collects and populates the results into the output population $P[pt_{T}]$. The merit of the candidates is evaluated through a fitness function whose degree of parallelism is determined by the characteristics of the problem under study.
+
+Parallelism can be achievable through the use of two concurrent frameworks in a programming language: \emph{multithreading} and \emph{multiprocessing}. The Python multithreading implementation for parallelising fitness evaluations is shown in List \ref{lst:parallelising_fitnesses_td} . 
+
+\begin{lstlisting}[language=Python, caption=Multithreading-based parallelism for fitness evaluation., label=lst:parallelising_fitnesses_td]
+    import threading as td
+
+    def eval_fitness(pops, source_pop_id, index):
+        target_pop_id = (source_pop_id + 1) % 2
+        target = pops[source_pop_id][index]
+        pops[target_pop_id][index] = target.eval_fitness()
+
+    def process_solutions(pops, treads_per_run, source_pop_id,
+                          start_index=0, interval=1):
+        pop_size = len(pops[source_pop_id])
+        while start_index < pop_size:
+            threads = []
+            for _ in range(treads_per_run):
+                interval = min(interval, pop_size - start_index)
+                t = td.Thread(target=eval_fitness,
+                              args=(pops, source_pop_id, start_index))
+                t.start()
+                threads.append(t)
+                start_index = start_index + interval
+                if start_index >= pop_size:
+                        break
+            for t in threads:
+                t.join()
+        return (source_pop_id + 1) % 2
+\end{lstlisting}
+
+
+A general function \emph{process\_solutions} is provided to establish parallel infrastructure. The input \emph{pops} comprises two swappable GA populations: the source population as inputs and the target population as outputs. The pointer \emph{source\_id} locates the source population; (\emph{source\_id} + 1) \% 2 identifies the target population. The \emph{index} parameter obtains a tentative solution from the given index position in the source population and stores the evaluated result in the same location in the target population. After completing evaluations, the pointer \emph{source\_id} is updated to (\emph{source\_id} + 1) \% 2, swapping the target population as the input for the following operation. A handling function \emph{eval\_fitness} acts as a \emph{collector}, assessing the fitness of a single tentative solution and incorporating the result to the target population.
+
+
+\begin{lstlisting}[language=Python, caption=Multiprocessing-based parallelism for fitness evaluation., label=lst:parallelising_fitnesses_mp]
+    import multiprocessing as mp
+
+    def eval_fitness(target):
+        return target.eval_fitness()
+
+    def process_solutions(pops, source_pop_id, runs_in_total):
+        target_pop_id = (source_pop_id + 1) % 2
+        with mp.Pool(processes=runs_in_total) as pool:
+            pops[target_pop_id] = pool.map(eval_fitness, pops[source_pop_id])
+        return (source_pop_id + 1) % 2
+\end{lstlisting}
+
+To construct a multiprocessing solution, we can leverage Python's \emph{multiprocessing.Pool} infrastructure to process data in batches. This helps to reduce programming complexity. The illustrative implementation is shown in List \ref{lst:parallelising_fitnesses_mp}, where the argument \emph{runs\_in\_total} in the function \emph{process\_solutions} defines the number of concurrent processes. The built-in function \emph{map} sends each member of a data list to the handling function \emph{eval\_fitness} in a separate process. When the handling function has finished processing a preliminary solution, the result is collected to the target population using the same index as the source population. Following the evaluations, the pointer \emph{source\_id} is set to (\emph{source\_id} + 1) \% 2, with the target population as the input for the subsequent operation.
+
+
+\subsubsection{Parallelising Selection}
+GAs use two standard selection methods: RWS and TS. RWS scans the input population from scratch and selects a candidate based on the cumulative fitness value of all scanned candidates exceeding a threshold. The selection process can be handled in parallel by a \textit{farm} skeleton. For a single selection of $P[pt_{T}][k]$, it can be achieved by scanning $P[pt_{I}]$ with a pipeline. For a GA with a population size of $n$, Algorithm \ref{alg:generic_parallelism} needs to be implemented to start $n$ parallel pipelines to complete the selection process in batches.
+
+In contrast, TS randomly selects $m$ candidates from $P[pt_{I}]$ and retains the top $k$ elites, $k \ll m$, to $P[pt_{T}]$. To parallelise the selection process, the algorithm \ref{alg:generic_parallelism} can be implemented in such a way that for each pipeline, $k$ elite candidates can be selected and stored into $P[pt_{T}]$, indexed from $StartIndex$ to $StartIndex+k$.
+
+Implementing \emph{multithreading} and \emph{multiprocessing} solutions for the RWS operation or the TS operation in Python is similar to implementing fitness evaluation by updating the handling function to process the functionality of RWS or TS, respectively.
+
+\subsubsection{Parallelising Crossover}
+GAs use three standard crossover operators: SX, MX and UX. These types of crossover operations can be parallelised using the same strategy. The \textit{crossover} operation can be parallelised using Algorithm \ref{alg:generic_parallelism} by setting \textit{Span} to 2. For a pipeline applying the crossover operator, it needs to select two candidates from $P[pt_{I}]$ and save the two newly constructed solutions to $P[pt_{T}]$ in a segment with two consecutive positions (e.g., $k$ and $k+1$).
+
+\begin{lstlisting}[language=Python, caption=Multithreading-based parallelism for crossover operation., label=lst:parallelising_fitnesses_xover_td]
+    import threading as td
+    import random
+
+    def xover(pops, pop_size, source_pop_id, index):
+        target_pop_id = (source_pop_id + 1) % 2
+        c1 = pops[source_pop_id][random.randint(0, pop_size-1)]
+        c2 = pops[source_pop_id][random.randint(0, pop_size-1)]]
+        
+        target_1, target_2 = crossover_operation(c1, c2)
+        pops[target_pop_id][index] = target_1
+        if (index + 1) < pop_size:
+            pops[target_pop_id][index+1] = target_2
+
+    def process_solutions(pops, treads_per_run, source_pop_id,
+                          start_index=0, interval=2):
+        pop_size = len(pops[source_pop_id])
+        while start_index < pop_size:
+            threads = []
+            for _ in range(treads_per_run):
+                interval = min(interval, pop_size - start_index)
+                t = td.Thread(target=xover, 
+                              args=(pops, pop_size, source_pop_id, start_index))
+                t.start()
+                threads.append(t)
+                start_index = start_index + interval
+                if start_index >= pop_size:
+                        break
+            for t in threads:
+                t.join()
+        return (source_pop_id + 1) % 2
+\end{lstlisting}
+
+Unlike fitness evaluation and selection processes, the crossover operator requires two candidates. This determines that each thread or process must receive the specified index as the target, randomly sample two candidates from the source population using the chosen crossover method, generate two new temporary solutions, and store these two new solutions in the target population at two consecutive positions beginning with the input index. List \ref {lst:parallelising_fitnesses_xover_td} illustrates a Python threading implementation where the \emph{process\_solutions} function passes a target index to the crossover handling function \emph{xover} with an interval of two. The \emph{xover} function randomly selects two candidates from the source population and uses a selected crossover method to generate and store two new tentative solutions for the target population in two successive positions, beginning from the provided index.
+
+\begin{lstlisting}[language=Python, caption=Multiprocessing-based parallelism for crossover operation., label=lst:parallelising_fitnesses_xover_mp]
+    import multiprocessing as mp
+    import random
+    import itertools
+
+    def xover(args):
+        target_id, pop = args
+        random.shuffle(pop)
+        c1, c2 = pop[0], pop[1]
+         
+        target_1, target_2 = crossover_operation(c1, c2)
+        if (target_id + 1) < pop_size:
+            return [ target_1, target_2]
+        return [ target_1]
+
+    def process_solutions(pops, source_pop_id, runs_in_total):
+        target_pop_id = (source_pop_id + 1) % 2
+        pop_size = len(pops[source_pop_id])
+        data = [(i, pops[source_pop_id]) for i in range(0, pop_size, 2)]
+
+        with mp.Pool(processes=runs_in_total) as pool:
+            results = pool.map(xover, data)
+
+        pops[target_pop_id] = list(itertools.chain(*results))
+        return (source_pop_id + 1) % 2
+\end{lstlisting}
+
+In Python, unlike multithreading, which shares lists between threads, multiprocessing maintains a separate copy of the data for each process. To establish a parallel infrastructure based on multiprocessing, we must first create independent datasets for each process. Listing \ref{lst:parallelising_fitnesses_xover_mp} demonstrates the implementation where, in line 19, each target index is paired with a copy of the source population and assigned to a process to compute two new tentative solutions.
+
+
+
+\subsubsection{Parallelising Mutation}
+
+The \textit{mutation} operation can be parallelised in a similar strategy as applied to fitness evaluations (described in Subsection \ref{subsubsec:fitness_valuations}), where multiple pipelines can be started in parallel, each pipeline processing one candidate. Depending on the mutation rate, candidates can be mutated or directly replicated. The results are then stored in $P[pt_{T}]$ in a parallel fashion.
+
+Implementing \emph{multithreading} and \emph{multiprocessing} solutions for the mutation operation in Python is similar to implementing fitness evaluation by updating the handling function to process the functionality of mutation.
+
+\subsubsection{Parallelising Sharing}
+
+%To facilitate parallelism in sharing evaluation, we characterise each contender with a list \emph{SDs} to hold the SD between that candidate and other candidates. \emph{SDs} is used to calculate the peak count. When candidate $P[pt_{I}][i]$ is compared with its predecessor $P[pt_{I}][0]$ ... $P[pt_{I}][j]$, $0< j \le i-1$, if the threshold is exceeded, the SD value will be recorded to \emph{SDs}. By referencing  \emph{SDs}, the  fitness can be reduced using the formula defined in subsection \ref{subsubsec:sharing}. %Here, we modified the formula to $f = f\times \frac{1- max(SDs)}{|SDs|}$ if $|SDs|\neq 0$ to simplify the degradation.
+
+To allow parallelism in sharing evaluation, we characterise each contender with a list \emph{SDs} to hold the difference between that candidate and other candidates. \emph{SDs} is used to compute the peak count. When the candidate $P[pt_{I}][i]$ is compared to its predecessor $P[pt_{I}][0]$... $P[pt_{I}][j]$, $0< j \le i-1$; if the threshold is surpassed, the SD value is stored in \emph{SDs}. Referring to \emph{SDs}, the fitness can be reduced using the formula described in subsection \ref{subsubsec:sharing}.
+
+
+
+%To parallelise the sharing process, Algorithm \ref{alg:generic_parallelism} needs to be implemented using a \textit{MapReduce} skeleton with two ordered stages (\textit{map} and \textit{reduce}). In the \textit{map} stage, for candidate $P[pt_{I}][i]$, $0<i<n$, a total of $i-1$ parallel pipelines are required. Each pipeline evaluates the SD between $P[pt_{I}][i]$ and $P[pt_{I}][k]$ for $0\leq k < i$. If the threshold is exceeded, the SD value is inserted into its \emph{SDs}. In the \textit{reduce} stage, a single pipeline is required for $P[pt_{I}][i]$ to perform degraded aggregation, i.e., scaling the fitness value based on its \emph{SDs} and the sharing function.
+
+To parallelise the sharing process, Algorithm \ref{alg:generic_parallelism} must be implemented using a \textit{MapReduce} skeleton with two ordered stages (\textit{map} and \textit{reduce}). In the \textit{map} stage, candidate $P[pt_{I}][i]$, $0<i<n$, requires $i-1$ parallel pipelines. Each pipeline calculates the SD between $P[pt_{I}][i]$ and $P[pt_{I}][k]$ for $0\leq k < i$. If the threshold is surpassed, the SD value is stored in its \emph{SDs}. In the \textit{reduce} stage, a single pipeline is required for $P[pt_{I}][i]$ to execute degraded aggregation, which involves scaling the fitness value based on its \emph{SDs} and the sharing function.
+
+
+\begin{lstlisting}[language=Python, caption=Multiprocessing-based parallelism for \emph{sharing}., label=lst:parallelising_sharing_mp]
+    import multiprocessing as mp
+    import random
+    import itertools
+
+    def pair_up(args):
+        s, pairs = args
+        if pairs == []:
+            return [(s, None)]
+        return list(zip([s] * len(pairs), pairs))
+
+    def sharing_single(pair):
+        s_source, s_target = pair
+        return s_source, s_source.compare_single(s_target)
+
+    def update_sharing_factors(args):
+        s, factors = args
+        s.sharing_factor = factors
+        return s
+
+    def downgrade_single(s):
+        s.downgrade_fitness()
+        return s
+
+    def sharing(pop_source, runs_in_total):
+        package = [(s, pop_source[:s.id]) for s in pop_source]
+        with mp.Pool(processes=runs_in_total) as pool:
+            zipped = pool.map(pair_up, package)
+
+        zipped = list(itertools.chain(*zipped))
+
+        with mp.Pool(processes=self.runs_in_total) as pool:
+            shared = pool.map(sharing_single, zipped)
+
+        comps = {}
+        for k, v in shared:
+            if v > 0:
+                vals = comps.get(k, [])
+                vals.append(v)
+                comps[k] = vals
+            else:
+                comps[k] = comps.get(k, [])
+
+        data = []
+        for k in sorted(comps):
+            s = pop_source[k], comps[k]
+            data.append(s)
+
+        with mp.Pool(processes=runs_in_total) as pool:
+            pop_source = pool.map(update_sharing_factors, data)
+
+        with mp.Pool(processes=runs_in_total) as pool:
+            pop_source = pool.map(downgrade_single, pop_source)
+
+        return pop_source
+\end{lstlisting}
+
+
+List \ref{lst:parallelising_sharing_mp} demonstrates the Python multiprocessing implementation where the function \emph{sharing} constructs and launches a batch of processes in parallel, scheduled by the input \emph{runs\_in\_total}. The function \emph{pair\_up} pairs a candidate with one of its predecessors. The function \emph{sharing\_single} compares the similarity between two candidates, whereas the function \emph{update\_sharing\_factors} adds the value of the similarity degree to a candidate's sharing factor list if it exceeds a predefined threshold value. The function \emph{downgrade\_single} lowers a candidate's fitness value depending on its sharing factor list.
+
+
+
+\section{Experimental Evaluations}\label{sec:Experiments}
+
+\subsection{Configuration and Settings}
+We suggest maximising a function $f = \sum_{i=1} ^{n} sin^{2}(x_{i})$, $-\pi \le x_i \le \pi$, that has multiple peaks.  The number of arguments of $f$ is defined by $n$. The search output from a GA (population size 1000, sharing enabled) to optimise $f_{|n=2}$ is shown in Fig. \ref{fig:GAMultipleSin}.  In experiments, $n$ remains at 5. With the exception of the experiments that investigate the influence of encoding length, every parameter of $f$ is encoded as a binary string of length 10. The chromosomes length is thus 50. The GA search process should take around the same amount of time for each iteration, therefore analysing the cost of a single generation should be sufficient. In practice, we run a GA for three generations to compensate for stochastic effects. As this work only studies computational performance, solution distributions will not be discussed.
+
+
+\begin{figure}[ht!]
+\begin{subfigure}[b]{.49\textwidth}
+  \centering
+  % include first image
+  \includegraphics[width=0.75\linewidth]{imgs/experiments/GAMultipleSinA.png}
+  \caption{Viewing angle A.}
+  \label{fig:GAMultipleSinA}
+\end{subfigure}
+~
+\begin{subfigure}[b]{.49\textwidth}
+  \centering
+  % include second image
+  \includegraphics[width=0.75\linewidth]{imgs/experiments/GAMultipleSinB.png}
+  \caption{Viewing angle B.}
+  \label{fig:GAMultipleSinB}
+\end{subfigure}
+\caption{Solution distribution for a GA (with sharing) optimising $sin^2(x_i) + sin^2(x_j)$.}
+\label{fig:GAMultipleSin}
+\end{figure}
+
+
+All GA parameters are set as recommended in \cite{book:DEGoldberg1989}. The simulation application was written using Python version 3.11 \footnote{Configuration: CPU: 12th Generation Intel(R) Core(TM) i7-270, 4.29GHz, 12 cores, 20 logical processors. OS: Windows 11. If the one run per core option is selected, each batch will spawn 20 parallel processes.}.  We developed parallel solutions using multithreading and multiprocessing frameworks and compared their performance. To conduct additional research, interested readers can get the open source code from our project repository\footnote{\href{https://github.com/qiangguo/SimpleParallelGA.git}{project repository: $https://github.com/qiangguo/SimpleParallelGA.git$}}. 
+
+
+\subsection{Experimental Results and Discussions}
+The first experiment was devised to verify how sequential and the proposed parallel solutions react to variations in the size of the GA population, which varies from 100 to 1000 with a 20-unit increment at each experiment. The time spent in sequential, multithreading, and multiprocessing parallelism is measured in Fig. \ref{fig:GA_Pop_Size}, whereas Fig. \ref{fig:GANoSharing_Pop_Size} and Fig. \ref{fig:GAWithSharing_Pop_Size} present the results without and with \emph{sharing} control, respectively. 
+
+\begin{figure}[ht!]
+\begin{subfigure}[b]{.49\textwidth}
+  \centering
+  % include first image
+  \includegraphics[width=0.85\linewidth]{imgs/experiments/ga_no_sharing_pop_size.png}
+  \caption{GA without using sharing.}
+  \label{fig:GANoSharing_Pop_Size}
+\end{subfigure}
+~
+\begin{subfigure}[b]{.49\textwidth}
+  \centering
+  % include second image
+  \includegraphics[width=0.85\linewidth]{imgs/experiments/ga_with_sharing_pop_size.png}
+  \caption{GA with sharing being applied.}
+  \label{fig:GAWithSharing_Pop_Size}
+\end{subfigure}
+\caption{The computational cost of GA grows with population growth.}
+\label{fig:GA_Pop_Size}
+\end{figure}
+
+
+It is shown that, when the population size is kept within a specified range, multiprocessing parallelism performs worse than sequential and multithreading parallelism. However, when the size exceeds a certain threshold, multiprocessing parallelism outperforms its competitors. The results in Fig. \ref{fig:GANoSharing_Pop_Size} (no \emph{sharing}) and \ref{fig:GAWithSharing_Pop_Size} (\emph{sharing}) show that multiprocessing parallelism reacts approximately linearly to variations in GA population size and has a small linear slope. Sequential and multithreading parallelism behave similarly, but respond exponentially to changes in the size; while, sequential can sometimes outperform multithreading parallelism.
+
+
+When processing small data sets, multiprocessing is typically slower than sequential and multithreading because of the expense of starting processes. It is only effective when working with large amounts of data. This clarifies why sequential and multithreading parallelism performs better than multiprocessing parallelism when the GA population size is small. 
+
+
+Multithreading is commonly assumed to be more efficient than sequential, but this notion is contradicted by this experiment, which shows that the multithreading parallel solution is no better than sequential, and in some cases worse. Python has a Global Interpreter Lock (GIL) mechanism to synchronise thread execution during multithreading, causing delays in parallelism. This makes Python multithreading an inadequate fit for the proposed parallel solution. We are unsure if this is Python-related or a typical issue for the multithreading framework. Since we did not use any other programming languages to develop the proposed parallel solution, we will leave this challenge for future research.
+
+
+
+Next, we investigated how increasing the length of parameter encoding affects computational performance. In the experiment, step 5 increases the length applied to encode a parameter from 5 to 40. The GA population size is set at 2000. Fig. \ref{fig:encoding_length} shows the results where we only compared the performance of sequential and multiprocessing parallelism. Clearly, multiprocessing parallelism surpasses sequential in that it responds to length increases in a linear fashion with a very small linear slope, whereas sequential does so exponentially.
+
+
+\begin{figure}[ht!]
+\begin{center}
+   \includegraphics[width=0.5\linewidth]{imgs/experiments/encoding_length.png}
+\end{center}
+\caption{Computational cost increases as encoding length grows.}
+\label{fig:encoding_length}
+\end{figure}
+
+
+We are also interested in the performance differences between different GA operator combinations. To accomplish this, an experiment was designed using a combination of selection and crossover operators, and the time spent performing the computation was measured. Fig. \ref{fig:ga_ops} shows the results for a GA population size of 2000.
+
+
+
+\begin{figure}[ht!]
+\begin{center}
+   \includegraphics[width=0.45\linewidth]{imgs/experiments/ga_ops.png}
+\end{center}
+\caption{The computational cost of various GA operator combinations.}
+\label{fig:ga_ops}
+\end{figure}
+
+
+The experimental results imply that there is no discernible difference between the crossover operators, but RWS appears to be slower than TS. The TS operator works by sampling a tiny fraction $m$ of the GA population $n$ and selecting the top $k$ elite candidates for reproduction, usually the top one. The complexity of sorting the sample $m$ to find the elites using a fast sorting algorithm is $O(mlog(m))$. In practice, $m$ is a small constant, and the ratio of $m$ to $n$ is significantly less ($\lim_{n\to\infty} \dfrac{m}{n}=0$). This could reduce the complexity of TS to a constant, i.e., $O(mlog(m)) \approx O(c\cdot m)$, where $c$ is a tiny constant and $m\ll n$. In contrast, to select a candidate, RWS generates a random seed and accumulates fitness values from the GA population until it reaches an individual whose total accumulation surpasses the random seed. For a GA population size of $n$, RWS has an amortised complexity of $n/2$, with a worst-case complexity of $O(n)$. This could explain why TS performs somewhat better than RWS. Parallelising the selection mechanism may improve RWS's computational performance even further. However, parallelising RWS could be difficult because it works by sequentially accumulating fitnesses from the GA population until the total exceeds a particular threshold. It is more suited to sequential structures than parallel ones. We classified this as an open research question that will be addressed with a suitable solution in a future study.
+
+
+It is frequently considered that permitting more parallel processes on a single core significantly improves processing speed. To study how increasing the number of runs per core affects computational efficiency, we carried out the following experiment with Python multiprocessing and adjusting the number of runs per core from one to three. The GA population was fixed at 2000 with sharing being enabled. We were unable to raise the number of runs per core beyond the maximum number of concurrent processes in Python, which is 64. This constraint might be unlocked by utilising a different programming language, such as C++.
+
+
+\begin{table}
+\begin{tabular}{ |c|c|c|c| } 
+ \hline
+~~Cores & ~~Runs per core & ~~Parallel runs per batch &~~Time  used in seconds\\ 
+ ~20  & ~~ 1~~           &  ~ 20     &  ~~210.1917600631714\\ 
+ ~20  & ~~ 2~~           &  ~ 40     &  ~~189.8351480960846\\ 
+ ~20  & ~~ 3~~           &  ~ 60     &  ~~167.95877313613892\\
+ \hline
+\end{tabular}
+\caption{Time spent on various multiprocessing per core.}
+\label{tab:runs_per_core}
+\end{table}
+
+Table \ref{tab:runs_per_core} shows the results. When the number of runs per core is increased from one to two, performance improves by roughly 10\%, and when it is extended to three, performance improves by another 11\%. The findings indicate that increasing the number of runs per core improves computational performance somewhat, rather than dramatically. This appears to violate some prevalent ideas. We are unable to raise the number of runs per core due to Python's maximum concurrency constraint, thus we will test this feature in C++ in the future.
+
+
+\subsection{Summary}
+In this study, we prototyped a generic framework for parallelising a general GA with algorithmic skeletons. All GA primitives are mapped into regularly used skeletons, including \emph{Farm}, \emph{Pipeline}, and \emph{MapReduce}. With such a prototype, users can simply create parallel GA solutions without requiring extensive domain knowledge and profound programming skills. This can significantly enhance code reuse, which simplifies the process of designing a parallel GA application. We compared the computational performance of the proposed framework to its sequential counterpart by optimising a multi-modal function using a simple GA. The results showed that the proposed parallel framework significantly outperforms its sequential rival. When the size of parameter setting is increased, the computational performance exhibited by the proposed framework tends to be linear, whereas the sequential counterpart is exponential.  Based on the experimental results, we can conclude that the proposed framework significantly improves GA's computing performance while also reducing the complexity of planning and implementing a GA solution. As a result, the research question RQ. \ref{RQ:no_1} is answered.
+
+We then examined the impact of genetic operators on performance by combining different GA operators. The experimental results show no significant difference in performance between the single crossover, multiple point crossover, and uniform crossover techniques; however, the TS method outperforms the RWS method marginally. We speculated that the TS method's complexity would be linear and proportionate to sample size, whereas the RWS method incrementally accumulates fitness values of scanned individuals until they reach a threshold. The complexity of the RWS method is proportional to the population size of the GA. To improve the performance of the RWS method, a viable solution for parallelising the selection process must be developed. As a result, we addressed the research question RQ. \ref{RQ:no_2} by highlighting developing a parallel solution for the RWS as a future task.
+
+
+Furthermore, we conducted a study with varying numbers of parallel processes on a single core to see whether running more processes on a single core significantly improved computational performance. Experimental results showed that running multiple processes in a single core improved performance to some extent, but not much. We were unable to investigate the issue further due to Python's limitation on the maximum number of concurrent processes, thus we addressed RQ \ref{RQ:no_3} as an open research question for future exploration.
+
+
+
+\subsection{Threats to Validity}
+
+There are various potential threats to validity. Due to limited computer hardware resources, we are unable to carry out studies with excessively large GA population sizes and encoded chromosomal lengths. This may raise concerns about our solution's scalability and efficacy in specific real-world settings; we limited the studies to a simple optimisation function, which may raise questions about how easily the proposed techniques may be applied to more complex objective functions. More work is needed to create stronger experimental proof.
+
+
+We were unable to completely examine the research topic RQ \ref{RQ:no_3} due to Python's constraint on the maximum number of concurrent processes. We will look at various programming languages (such as C/C++) and leave the issue open for further inquiry.
+
+
+There are also threats to internal authenticity. We used a Python simulation framework to carry out the proposed parallel technique. This platform was established and developed primarily to evaluate the efficacy of the proposed strategy. It's conceivable that the implementation was not completely correct.We uploaded our implementations to our project repository as open-source code. This allows others to testify the correctness of the implementation and further evaluate the effectiveness of the proposed approach with more case studies.
+
+
+
+\section{Conclusions and future work}\label{sec:conclusions}
+GAs are widely used in search, optimisation and machine learning; yet, they consume substantial computational expenses. The high computational cost of sequence-based GA solutions may limit their application in complex and large-scale problems. Meanwhile, modern computer infrastructure is becoming multi-core. To effectively reduce the computational costs, it is best to take advantage of multi-core infrastructure and construct parallel solutions.
+
+
+However, developing parallel GA solutions can be challenging since it often requires considerable domain knowledge and sophisticated concurrent programming skills.  As a result, an open research question arises: can we leverage well-known parallel programming frameworks to create a generic parallel GA framework that will provide users with a simple template for swiftly implementing their parallel algorithm solutions? This significantly improves computational performance while also reducing programming complexity.
+
+
+In this study, we prototyped a generic framework to parallelise GA solutions using the well-established parallel programming model algorithmic skeletons. This designed to significantly improve computational performance and reduce programming complexity. We developed a pendulum scheme to offset the cost of garbage collection imposed by the programming language and demonstrated that the proposed framework is simply implementable utilising Python's built-in multithreading and multiprocessing frameworks. We experimentally proved that the proposed solution significantly outperforms its sequential counterpart, where, as the size of the input increases, the time spent using the proposed solution tends to be linear with a small linear slope, whereas the sequential rival is exponential. These experiments demonstrated the usability and effectiveness of the proposed parallel GA architecture.
+
+
+We encountered an issue while comparing the performance of various GA operator combinations. There were no significant differences between the crossover operators evaluated, but the RWS strategy performed somewhat worse than the TS method in terms of selection. RWS technology operates sequentially, which limits the computational performance of parallel solutions. To address this issue, we must develop a more efficient parallel technique. Furthermore, we investigated the impact of increasing the number of runs per core on performance and discovered that launching more runs in a single core improves performance moderately but not significantly. We were unable to further analyse the issue due to Python's concurrent process limit. All of them are open research questions for our future study.
+
+
+
+%%===========================================================================================%%
+%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
+%% system, please include the references within the manuscript file itself. You may do this  %%
+%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
+%% file, and delete the associated \verb+\bibliography+ commands.                            %%
+%%===========================================================================================%%
+
+%\bibliographystyle{unsrt}
+\bibliography{ParallelSimpleGA}  % common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+%% sn-bibliography  ParallelSimpleGA
+
+\end{document}
